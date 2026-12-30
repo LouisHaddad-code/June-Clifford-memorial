@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>June Clifford (Née Riggs, 1940–2005) — An Archival Memorial</title>
+  <meta name="description" content="An archival memorial flipbook and accessible reader dedicated to Gerald Reuben Clifford, gathering surviving press records and photographs of June Clifford (née Riggs, 1940–2005).">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button type="button" id="brand-home" class="brand-lockup" aria-label="Return to cover page">
+        <span class="lozenge" aria-hidden="true">◆</span>
+        <span class="brand-title">June Clifford</span>
+        <span class="brand-dates">1940–2005</span>
+      </button>
+      <nav class="secondary-nav" aria-label="Flipbook and display controls">
+        <button type="button" id="btn-contents" class="nav-btn" aria-expanded="false" aria-controls="contents-drawer">Contents</button>
+        <button type="button" id="btn-mode" class="nav-btn" aria-pressed="false">Reading View</button>
+        <button type="button" id="btn-display" class="nav-btn" aria-expanded="false" aria-controls="display-panel">Display</button>
+        <button type="button" id="btn-fullscreen" class="nav-btn" aria-label="Toggle fullscreen">Fullscreen</button>
+        <a id="btn-pdf" class="nav-btn nav-link-btn" href="assets/june-clifford-memorial-a5.pdf" download="June-Clifford-Memorial-A5.pdf">Download PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Interactive Flipbook View -->
+    <section id="book-view" class="book-stage" aria-label="Interactive A5 memorial flipbook">
+      <div class="book-viewport" id="book-viewport">
+        <button type="button" id="side-prev" class="stage-arrow stage-arrow-prev" aria-label="Previous spread">←</button>
+
+        <div class="book-shell" id="book-shell">
+          <button type="button" id="edge-prev" class="page-edge page-edge-prev" aria-label="Turn to previous page" title="Previous page"></button>
+          <div id="book-spread" class="book-spread" aria-live="polite"></div>
+          <div id="flip-layer" class="flip-layer" aria-hidden="true"></div>
+          <button type="button" id="edge-next" class="page-edge page-edge-next" aria-label="Turn to next page" title="Next page"></button>
+        </div>
+
+        <button type="button" id="side-next" class="stage-arrow stage-arrow-next" aria-label="Next spread">→</button>
+      </div>
+    </section>
+
+    <!-- Accessible Reading View -->
+    <section id="reader-view" class="reader-stage hidden" aria-label="Accessible reading mode">
+      <div class="reader-container">
+        <div class="reader-toolbar" role="region" aria-label="Reading mode typography controls">
+          <div class="reader-control-group">
+            <span class="control-label">Text size</span>
+            <button type="button" id="reader-dec" class="chip-btn" aria-label="Decrease text size">A−</button>
+            <span id="reader-size-label" class="size-label">22px</span>
+            <button type="button" id="reader-inc" class="chip-btn" aria-label="Increase text size">A+</button>
+          </div>
+          <div class="reader-control-group">
+            <button type="button" id="reader-font" class="chip-btn" aria-pressed="false">Sans-serif font</button>
+            <button type="button" id="reader-contrast" class="chip-btn" aria-pressed="false">High contrast</button>
+          </div>
+        </div>
+        <article id="reader-content" class="reader-content"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="book-footer" class="book-footer" role="navigation" aria-label="Page navigation">
+    <button type="button" id="btn-prev" class="pager-btn">← Previous</button>
+    <div class="pager-center">
+      <span id="page-indicator" class="page-indicator" aria-live="polite">Page 1 of 40</span>
+      <input type="range" id="page-scrubber" class="page-scrubber" min="1" max="40" value="1" aria-label="Jump to page">
+    </div>
+    <button type="button" id="btn-next" class="pager-btn">Next →</button>
+  </footer>
+
+  <!-- Contents Drawer -->
+  <aside id="contents-drawer" class="drawer hidden" aria-label="Table of Contents" role="dialog" aria-modal="true">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Contents</h2>
+      <button type="button" id="btn-close-contents" class="icon-close" aria-label="Close contents">Close</button>
+    </div>
+    <ol id="contents-list" class="contents-list"></ol>
+  </aside>
+
+  <!-- Display Settings Panel -->
+  <div id="display-panel" class="popover hidden" role="dialog" aria-label="Display settings">
+    <h2 class="popover-title">Display Settings</h2>
+    <label class="toggle-row">
+      <input type="checkbox" id="toggle-motion" checked>
+      <span>Page-flip animation</span>
+    </label>
+    <label class="toggle-row">
+      <input type="checkbox" id="toggle-contrast">
+      <span>High contrast mode</span>
+    </label>
+    <label class="toggle-row">
+      <input type="checkbox" id="toggle-sans">
+      <span>Sans-serif reading font</span>
+    </label>
+    <button type="button" id="btn-close-display" class="chip-btn full-width">Done</button>
+  </div>
+
+  <!-- Archival Image Viewer -->
+  <div id="image-viewer" class="viewer-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+    <div class="viewer-header">
+      <div class="viewer-heading-wrap">
+        <span id="viewer-label" class="viewer-kicker"></span>
+        <h2 id="viewer-title" class="viewer-title"></h2>
+      </div>
+      <div class="viewer-actions">
+        <button type="button" id="viewer-zoom-out" class="chip-btn" aria-label="Zoom out">−</button>
+        <button type="button" id="viewer-zoom-reset" class="chip-btn">Reset</button>
+        <button type="button" id="viewer-zoom-in" class="chip-btn" aria-label="Zoom in">+</button>
+        <button type="button" id="viewer-close" class="chip-btn viewer-close-btn">Return to Book</button>
+      </div>
+    </div>
+    <div class="viewer-body">
+      <div class="viewer-canvas" id="viewer-canvas">
+        <img id="viewer-img" src="" alt="" draggable="false">
+      </div>
+      <aside class="viewer-meta" aria-label="Archival source and transcription">
+        <p class="meta-label">SOURCE</p>
+        <p id="viewer-source" class="meta-text"></p>
+        <p class="meta-label">DATE</p>
+        <p id="viewer-date" class="meta-text"></p>
+        <p class="meta-label">TRANSCRIPTION</p>
+        <div id="viewer-transcription" class="meta-transcription"></div>
+        <p class="meta-label">ARCHIVAL NOTE</p>
+        <p id="viewer-note" class="meta-note"></p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="backdrop" class="backdrop hidden"></div>
+
+  <script src="data/images.js"></script>
+  <script src="data/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
