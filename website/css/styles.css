@@ -340,7 +340,7 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   aspect-ratio: 296 / 210;
-  width: min(82vw, calc((100dvh - 138px) * 296 / 210), 1040px);
+  width: min(90vw, calc((100dvh - 138px) * 296 / 210), 1200px);
   background: var(--jc-paper);
   box-shadow:
     -3px 0 0 -1px #FAFAFA,
@@ -354,7 +354,7 @@ main {
 .book-spread.single {
   grid-template-columns: 1fr;
   aspect-ratio: 148 / 210;
-  width: min(86vw, calc((100dvh - 138px) * 148 / 210), 520px);
+  width: min(90vw, calc((100dvh - 138px) * 148 / 210), 600px);
   box-shadow:
     2px 0 0 -1px #F8F8F8,
     4px 0 0 -2px #D5D5D8,
@@ -510,12 +510,12 @@ main {
   color: var(--jc-ink);
 }
 
-/* Exact A5 margin proportions: Top 16/210=7.62%, Bot 18/210=8.57%, Inside 18/148=12.16%, Out 14/148=9.46% */
+/* Use percentages because cqw on this container resolves against an ancestor. */
 .book-page.recto {
-  padding: 10.8cqw 9.46cqw 12.16cqw 12.16cqw;
+  padding: 10.8% 9.46% 12.16% 12.16%;
 }
 .book-page.verso {
-  padding: 10.8cqw 12.16cqw 12.16cqw 9.46cqw;
+  padding: 10.8% 12.16% 12.16% 9.46%;
 }
 
 .page-folio {
@@ -538,7 +538,7 @@ main {
   justify-content: space-between;
   align-items: center;
   text-align: center;
-  padding: 16.8cqw 10.8cqw 15.5cqw !important;
+  padding: 16.8% 10.8% 15.5% !important;
 }
 .cover-page::before {
   content: "";
@@ -638,8 +638,8 @@ main {
 /* Page 3 — Title & Dedication */
 .title-page-layout {
   justify-content: space-between;
-  padding-top: 15.5cqw !important;
-  padding-bottom: 15.5cqw !important;
+  padding-top: 15.5% !important;
+  padding-bottom: 15.5% !important;
 }
 .title-page-kicker {
   font-family: var(--font-ui);
@@ -1026,6 +1026,23 @@ main {
   margin: 2.0cqw 0 2.2cqw;
 }
 
+/* Improve legibility at screen sizes below the print layout's intended scale. */
+.book-page .section-sub { font-size: max(12px, calc(2.81cqw * 1.1)); }
+.book-page .section-sub.small { font-size: max(11.5px, calc(2.38cqw * 1.1)); }
+.book-page .entry-title { font-size: max(14px, calc(3.46cqw * 1.08)); }
+.book-page .page-body { font-size: max(12px, calc(2.68cqw * 1.1)); }
+.book-page .page-body.compact { font-size: max(11.5px, calc(2.50cqw * 1.1)); }
+.book-page .page-quote { font-size: max(13px, calc(3.02cqw * 1.08)); }
+.book-page .editorial-note { font-size: max(11.5px, calc(2.19cqw * 1.1)); }
+.book-page .plate-caption { font-size: max(11px, calc(2.08cqw * 1.1)); }
+.book-page .toc-inline button { font-size: max(11.5px, calc(2.28cqw * 1.1)); }
+.book-page .idx-desc { font-size: max(11.5px, calc(2.03cqw * 1.1)); }
+.book-page .meta-block p { font-size: max(11.5px, calc(2.33cqw * 1.08)); }
+.book-page .plate-mat { max-height: 108cqw; }
+.book-page .plate-mat.tall { max-height: 116cqw; }
+.book-page .plate-btn img { max-height: 100cqw; }
+.book-page .plate-mat.tall .plate-btn img { max-height: 106cqw; }
+
 /* ==========================================================================
    Footer Pager & Scrubber
    ========================================================================== */
@@ -1346,6 +1363,16 @@ main {
 @media (max-width: 860px) {
   .stage-arrow { display: none; }
   .book-stage { padding: 0.6rem 0.5rem; }
+  .book-page.recto,
+  .book-page.verso { padding: 7% 6% 8%; }
+  .book-page.cover-page { padding: 10% 6% !important; }
+  .book-page.title-page-layout {
+    padding-top: 10% !important;
+    padding-bottom: 10% !important;
+  }
+  .book-page .idx-col { gap: 0.5cqw; }
+  .book-page .idx-item { padding-bottom: 0.5cqw; }
+  .book-page .idx-desc { font-size: 10.5px; line-height: 1.18; }
   .book-spread,
   .book-spread.single {
     grid-template-columns: 1fr;
