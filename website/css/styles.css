@@ -1482,9 +1482,30 @@ main {
   }
   .page-scrubber { width: clamp(90px, 31vw, 135px); }
 
-  .reader-stage { padding: 1.25rem 0.85rem 3.5rem; }
+  .reader-stage { padding: 1.25rem clamp(20px, 5.5vw, 24px) 3.5rem; }
   .reader-toolbar { gap: 0.65rem; margin-bottom: 1.5rem; }
   .reader-control-group { gap: 0.35rem; }
+  .reader-content { min-width: 0; overflow-wrap: anywhere; }
+  .reader-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.75rem;
+  }
+  .reader-section h2 { line-height: 1.1; margin-bottom: 0.15em; }
+  .reader-section h3 { line-height: 1.2; margin: 1.25em 0 0.35em; }
+  .reader-section .reader-date {
+    font-size: 0.68em;
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+    margin: 0.25em 0 0.9em;
+  }
+  .reader-content p { margin: 0 0 0.9em; }
+  .reader-section .reader-quote { margin: 1em 0; }
+  .reader-figure {
+    margin: 1.5em 0;
+    padding: clamp(10px, 4vw, 16px);
+  }
+  .reader-figure figcaption { margin-top: 0.65em; }
+  .reader-note { margin-top: 1em; padding-top: 0.7em; }
   .viewer-header { padding: 0.5rem 0.65rem; gap: 0.4rem; }
   .viewer-actions {
     width: 100%;
