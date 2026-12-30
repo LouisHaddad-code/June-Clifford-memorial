@@ -105,7 +105,7 @@
     return `
       <div class="${matClasses.join(" ")}"${styleAttr}>
         <button type="button" class="plate-btn" data-open-image="${img.id}" aria-label="Enlarge ${img.label}: ${img.caption}">
-          <img src="${img.src}" alt="${img.caption}" loading="lazy" decoding="async">
+          <img src="${img.src}" alt="${img.caption}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">
         </button>
       </div>
       <div class="${capClasses.join(" ")}"><span class="clip-id">${img.label}</span>${img.captionHtml || img.caption}</div>
@@ -172,7 +172,7 @@
         <div class="frontispiece-outer">
           <div class="frontispiece-inner">
             <button type="button" class="plate-btn" data-open-image="${img.id}" aria-label="Enlarge ${img.caption}">
-              <img src="${img.src}" alt="${img.caption}" loading="lazy" decoding="async">
+              <img src="${img.src}" alt="${img.caption}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="frontispiece-dates">${p.footLabel}</div>
@@ -428,7 +428,7 @@
       if (p.type === "frontispiece") {
         const im = images[p.images[0]];
         html += `<h2>Portrait of June Clifford</h2><span class="reader-date">${p.footLabel}</span>`;
-        html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+        html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" width="${im.width}" height="${im.height}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
         html += `</section>`;
         return html;
       }
@@ -443,7 +443,7 @@
       if (p.date) html += `<span class="reader-date">${p.date}</span>`;
       if (p.type === "plate") {
         const im = images[p.images[0]];
-        if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+        if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" width="${im.width}" height="${im.height}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
       }
       if (p.blocks) {
         p.blocks.forEach((b) => {
@@ -454,7 +454,7 @@
           else if (b.kind === "note") html += `<div class="reader-note"><strong>${b.head}</strong>${b.html || b.text}</div>`;
           else if (b.kind === "plate") {
             const im = images[b.image];
-            if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+            if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" width="${im.width}" height="${im.height}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
           }
         });
       }
@@ -498,6 +498,8 @@
     state.zoom = 1; state.panX = 0; state.panY = 0;
     viewerImg.src = im.src;
     viewerImg.alt = im.caption;
+    viewerImg.width = im.width;
+    viewerImg.height = im.height;
     el("viewer-label").textContent = im.label;
     el("viewer-title").textContent = im.caption;
     el("viewer-source").textContent = im.source;
