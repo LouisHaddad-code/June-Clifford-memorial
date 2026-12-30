@@ -105,7 +105,7 @@
     return `
       <div class="${matClasses.join(" ")}"${styleAttr}>
         <button type="button" class="plate-btn" data-open-image="${img.id}" aria-label="Enlarge ${img.label}: ${img.caption}">
-          <img src="${img.src}" alt="${img.caption}">
+          <img src="${img.src}" alt="${img.caption}" loading="lazy" decoding="async">
         </button>
       </div>
       <div class="${capClasses.join(" ")}"><span class="clip-id">${img.label}</span>${img.captionHtml || img.caption}</div>
@@ -172,7 +172,7 @@
         <div class="frontispiece-outer">
           <div class="frontispiece-inner">
             <button type="button" class="plate-btn" data-open-image="${img.id}" aria-label="Enlarge ${img.caption}">
-              <img src="${img.src}" alt="${img.caption}">
+              <img src="${img.src}" alt="${img.caption}" loading="lazy" decoding="async">
             </button>
           </div>
           <div class="frontispiece-dates">${p.footLabel}</div>
@@ -428,7 +428,7 @@
       if (p.type === "frontispiece") {
         const im = images[p.images[0]];
         html += `<h2>Portrait of June Clifford</h2><span class="reader-date">${p.footLabel}</span>`;
-        html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+        html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
         html += `</section>`;
         return html;
       }
@@ -443,7 +443,7 @@
       if (p.date) html += `<span class="reader-date">${p.date}</span>`;
       if (p.type === "plate") {
         const im = images[p.images[0]];
-        if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+        if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
       }
       if (p.blocks) {
         p.blocks.forEach((b) => {
@@ -454,7 +454,7 @@
           else if (b.kind === "note") html += `<div class="reader-note"><strong>${b.head}</strong>${b.html || b.text}</div>`;
           else if (b.kind === "plate") {
             const im = images[b.image];
-            if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
+            if (im) html += `<figure class="reader-figure"><img src="${im.src}" alt="${im.caption}" data-open-image="${im.id}" loading="lazy" decoding="async"><figcaption><strong>${im.label}</strong> ${im.captionHtml || im.caption}</figcaption></figure>`;
           }
         });
       }
@@ -509,21 +509,57 @@
   }
   function closeViewer() { viewer.classList.add("hidden"); }
 
-  // Drag & wheel zoom inside viewer
+  // Drag, wheel, and pinch zoom inside viewer
   let dragging = false, startX = 0, startY = 0;
+  let pinchStartDistance = 0, pinchStartZoom = 1;
+  const activePointers = new Map();
   const canvas = el("viewer-canvas");
   canvas.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size > 1) {
+      const points = Array.from(activePointers.values());
+      pinchStartDistance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      pinchStartZoom = state.zoom;
+      dragging = false;
+      return;
+    }
     dragging = true;
     startX = e.clientX - state.panX;
     startY = e.clientY - state.panY;
   });
   window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    state.panX = e.clientX - startX;
-    state.panY = e.clientY - startY;
-    updateViewerTransform();
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size > 1) {
+      const points = Array.from(activePointers.values());
+      const distance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      if (pinchStartDistance > 0) {
+        state.zoom = Math.max(0.5, Math.min(4.5, pinchStartZoom * distance / pinchStartDistance));
+        updateViewerTransform();
+      }
+      return;
+    }
+    if (dragging) {
+      state.panX = e.clientX - startX;
+      state.panY = e.clientY - startY;
+      updateViewerTransform();
+    }
   });
-  window.addEventListener("pointerup", () => { dragging = false; });
+  const finishPointer = (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 1) {
+      const point = activePointers.values().next().value;
+      dragging = true;
+      startX = point.x - state.panX;
+      startY = point.y - state.panY;
+    } else {
+      dragging = false;
+    }
+  };
+  window.addEventListener("pointerup", finishPointer);
+  window.addEventListener("pointercancel", finishPointer);
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
     const delta = e.deltaY < 0 ? 0.25 : -0.25;
